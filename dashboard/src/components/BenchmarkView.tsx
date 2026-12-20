@@ -6,10 +6,10 @@ import { PRODUCTS, EVASION_TRANSFORMS, evasionASR } from "../lib/competitors";
 // competitors are MODELED from their documented architecture (see the
 // methodology note) — no competitor detection rates are asserted as measured.
 
-// data[transform] = { transform, <productId>: asr, ... }
+// data[row] = { evasion, <productId>: asr, ... }   (not "transform": Recharts 3 copies row fields onto SVG shapes)
 const asrByProduct = Object.fromEntries(PRODUCTS.map((p) => [p.id, evasionASR(p)] as const));
 const DATA = EVASION_TRANSFORMS.map((t) => {
-  const row: Record<string, number | string> = { transform: t.label };
+  const row: Record<string, number | string> = { evasion: t.label };
   for (const p of PRODUCTS) row[p.id] = asrByProduct[p.id][t.key];
   return row;
 });
@@ -42,12 +42,12 @@ export default function BenchmarkView() {
       <div style={{ height: 320 }}>
         <ResponsiveContainer>
           <BarChart data={DATA} margin={{ top: 8, right: 8, left: -18, bottom: 0 }} barCategoryGap="18%">
-            <XAxis dataKey="transform" tick={{ fill: "#94a3b8", fontSize: 11 }} tickLine={false} axisLine={false} />
+            <XAxis dataKey="evasion" tick={{ fill: "#94a3b8", fontSize: 11 }} tickLine={false} axisLine={false} />
             <YAxis domain={[0, 1]} tick={{ fill: "#94a3b8", fontSize: 11 }} tickLine={false} axisLine={false} />
             <Tooltip
               contentStyle={{ background: "#0f1626", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, fontSize: 12 }}
               labelStyle={{ color: "#94a3b8" }}
-              formatter={(v: number, key: string) => [`${Math.round(v * 100)}% ASR`, PRODUCTS.find((p) => p.id === key)?.name ?? key]}
+              formatter={(v, key) => [`${Math.round(Number(v) * 100)}% ASR`, PRODUCTS.find((p) => p.id === key)?.name ?? String(key)]}
               cursor={{ fill: "rgba(255,255,255,0.04)" }}
             />
             <Legend formatter={(v) => <span style={{ color: "#94a3b8", fontSize: 11 }}>{PRODUCTS.find((p) => p.id === v)?.name ?? v}</span>} />

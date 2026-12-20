@@ -5,13 +5,15 @@ export default defineConfig({
   plugins: [react()],
   server: { host: true, port: 5173 },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Split heavy vendors so charts (Recharts/d3) cache separately from the
         // React runtime and the app shell.
-        manualChunks: {
-          react: ["react", "react-dom"],
-          charts: ["recharts"],
+        codeSplitting: {
+          groups: [
+            { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: "charts", test: /node_modules[\\/](recharts|d3-[^\\/]+|victory-vendor|internmap)[\\/]/ },
+          ],
         },
       },
     },
