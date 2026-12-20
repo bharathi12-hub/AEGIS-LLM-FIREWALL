@@ -104,7 +104,7 @@ Example mappings:
 ## Verification
 
 ```bash
-make test    # 283 tests, incl. test_advanced_attacks.py + false-positive controls
+make test    # 287 tests, incl. test_advanced_attacks.py + false-positive controls
 ```
 
 The false-positive tests are the substance here: statistical GCG detection is

@@ -248,7 +248,7 @@ Staged exfiltration caught at step 3 with 16 taint hits through base64, while
 ## Verification
 
 ```bash
-make test            # 261 tests (was 214 pre-audit, 90 in v2.0)
+make test            # 287 tests (261 after this audit, 214 before it, 90 in v2.0)
 make bench           # v2.0 prompt benchmark — unchanged
 make bench-surfaces  # indirect injection across 7 surfaces
 make bench-audit     # this document's before/after

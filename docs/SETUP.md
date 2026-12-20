@@ -10,7 +10,7 @@ commands with UTF-8 mode (the console is cp1252) — shown inline.
 
 | Path | Needs |
 |------|-------|
-| Offline engine / tests / benchmark | Python 3.11+ (3.14 works). No other install. |
+| Offline engine / tests / benchmark | Python 3.11+ (tested on 3.11 and 3.14). No other install. |
 | Full stack (dev) | Docker + Docker Compose |
 | Production (single host) | Docker + Docker Compose + TLS certs |
 | Kubernetes | kubectl / helm + a cluster + Postgres + Redis |
@@ -104,7 +104,8 @@ curl -s -X PUT localhost:8080/admin/policy/acme-highsec -H "X-Admin-Key: $ADMIN"
 ```
 
 ### Dashboard
-Open <http://localhost:5173>, paste your **tenant API key** + **admin key** +
+(Without Docker: `cd dashboard && npm ci && npm run dev`; it needs Node 22 or newer, and the Docker
+image uses Node 24.) Open <http://localhost:5173>, paste your **tenant API key** + **admin key** +
 tenant id (`acme-highsec`) into the top bar, hit Save. Use the **Test Console**
 and **Evasion Tester** tabs for the live demo.
 
