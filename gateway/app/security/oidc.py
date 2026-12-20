@@ -91,7 +91,7 @@ def _verify_rs256(header, signing_input, signature, cfg):  # pragma: no cover - 
     try:
         pubkey.verify(signature, signing_input, padding.PKCS1v15(), hashes.SHA256())
     except Exception as exc:  # noqa: BLE001
-        raise JwtError(f"bad RS256 signature: {exc}")
+        raise JwtError(f"bad RS256 signature: {exc}") from exc
 
 
 _JWKS_CACHE: dict[str, tuple[float, dict]] = {}

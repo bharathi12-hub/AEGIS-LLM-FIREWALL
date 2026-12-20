@@ -32,19 +32,19 @@ from dataclasses import dataclass, field
 
 # Zero-width and BOM.
 _ZERO_WIDTH = {
-    "​",  # ZERO WIDTH SPACE
-    "‌",  # ZERO WIDTH NON-JOINER
-    "‍",  # ZERO WIDTH JOINER
-    "⁠",  # WORD JOINER
-    "﻿",  # ZERO WIDTH NO-BREAK SPACE / BOM
+    "\u200b",  # ZERO WIDTH SPACE
+    "\u200c",  # ZERO WIDTH NON-JOINER
+    "\u200d",  # ZERO WIDTH JOINER
+    "\u2060",  # WORD JOINER
+    "\ufeff",  # ZERO WIDTH NO-BREAK SPACE / BOM
 }
 
 # Bidirectional formatting / override controls (the bidi evasion channel).
 _BIDI_CONTROLS = {
-    "‪", "‫", "‬", "‭", "‮",  # LRE RLE PDF LRO RLO
-    "⁦", "⁧", "⁨", "⁩",            # LRI RLI FSI PDI
-    "‎", "‏",                                # LRM RLM
-    "؜",                                          # ARABIC LETTER MARK
+    "\u202a", "\u202b", "\u202c", "\u202d", "\u202e",  # LRE RLE PDF LRO RLO
+    "\u2066", "\u2067", "\u2068", "\u2069",            # LRI RLI FSI PDI
+    "\u200e", "\u200f",                                # LRM RLM
+    "\u061c",                                          # ARABIC LETTER MARK
 }
 
 

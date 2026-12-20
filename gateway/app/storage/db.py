@@ -126,7 +126,7 @@ def _build_store():
             from app.storage.sql_store import SqlStore
             return SqlStore(db_url)
         except Exception as exc:  # noqa: BLE001 — never boot silently mis-persisted
-            raise RuntimeError(f"AEGIS_DATABASE_URL set but SqlStore failed: {exc}")
+            raise RuntimeError(f"AEGIS_DATABASE_URL set but SqlStore failed: {exc}") from exc
     if sqlite_path:
         from app.storage.sqlite_store import SqliteStore
         return SqliteStore(sqlite_path)

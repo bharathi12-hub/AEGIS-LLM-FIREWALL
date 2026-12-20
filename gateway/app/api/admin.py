@@ -75,8 +75,8 @@ async def rotate(key_id: str, x_admin_key: str | None = Header(default=None)):
     _require_admin(x_admin_key)
     try:
         raw, record = rotate_key(key_id)
-    except KeyError:
-        raise HTTPException(status_code=404, detail="key not found")
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="key not found") from exc
     return {"api_key": raw, "key_id": record.key_id, "rotated_from": key_id}
 
 
@@ -109,7 +109,7 @@ async def set_policy(tenant_id: str, request: Request,
     try:
         eff = get_engine().set_policy(tenant_id, yaml_text, author)
     except PolicyValidationError as exc:
-        raise HTTPException(status_code=422, detail=f"invalid policy: {exc}")
+        raise HTTPException(status_code=422, detail=f"invalid policy: {exc}") from exc
     return {"tenant_id": tenant_id, "version": eff.version, "applied": True}
 
 
@@ -120,7 +120,7 @@ async def rollback(tenant_id: str, version: int,
     try:
         eff = get_engine().rollback(tenant_id, version, "admin")
     except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return {"tenant_id": tenant_id, "new_version": eff.version, "rolled_back_to": version}
 
 
@@ -141,7 +141,7 @@ async def read_audit(tenant_id: str, limit: int = 100,
     try:
         rows = get_store().read_audit(tenant_id, requester, is_admin=is_admin, limit=limit)
     except CrossTenantError as exc:
-        raise HTTPException(status_code=403, detail=str(exc))
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     return [{"seq": r.seq, "ts": r.ts, "event": r.event, "layer": r.layer,
              "verdict": r.verdict, "reason": sanitize_for_render(r.reason, 200),
              "record_hash": r.record_hash[:16], "payload_digest": r.payload_digest[:16]}
