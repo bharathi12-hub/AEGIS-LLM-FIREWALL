@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1 PYTHONUTF8=1
 WORKDIR /work
 
 # Charts are optional; the report degrades to tables if matplotlib is absent.
-RUN pip install --no-cache-dir matplotlib==3.9.0 || true
+RUN pip install --no-cache-dir matplotlib==3.11.2 || true
 
 COPY gateway/app /work/gateway/app
 COPY gateway/rules /work/gateway/rules

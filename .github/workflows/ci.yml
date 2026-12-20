@@ -10,8 +10,8 @@ jobs:
   test-and-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -19,7 +19,7 @@ jobs:
       # routine tool upgrade shipping new rules. Rule set lives in ruff.toml.
       - name: Lint (ruff)
         run: |
-          pip install ruff==0.16.3
+          pip install ruff==0.17.8
           ruff check gateway/app gateway/tests gateway/migrations \
                      benchmark redteam loadtest scripts
 
@@ -51,7 +51,28 @@ jobs:
           python -m redteam.run_redteam
 
       - name: Upload benchmark report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-report
           path: benchmark/out/
+
+  # The dashboard has its own job: a broken lockfile or a type error there is not
+  # caught by the Python tests (an `npm ci` conflict once made the image unbuildable).
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install (exact lockfile)
+        run: npm ci
+        working-directory: dashboard
+      - name: Type-check and build
+        run: npm run build
+        working-directory: dashboard
+      - name: Dependency audit (fail on high or critical)
+        run: npm audit --audit-level=high
+        working-directory: dashboard

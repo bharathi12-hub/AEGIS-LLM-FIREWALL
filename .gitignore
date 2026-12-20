@@ -35,3 +35,4 @@ models/*
 !models/manifest.example.json
 *.safetensors
 *.bin
+*.tsbuildinfo

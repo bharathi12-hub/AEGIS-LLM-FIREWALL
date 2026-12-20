@@ -13,7 +13,7 @@ ARG INSTALL_ML=false
 ARG INSTALL_DB=true
 COPY pyproject.toml ./
 RUN pip install --upgrade pip && pip install . \
-    && if [ "$INSTALL_DB" = "true" ]; then pip install "psycopg[binary]==3.2.1"; fi \
+    && if [ "$INSTALL_DB" = "true" ]; then pip install "psycopg[binary]==3.3.10"; fi \
     && if [ "$INSTALL_ML" = "true" ]; then pip install ".[ml]"; fi
 
 # ---- runtime ----
