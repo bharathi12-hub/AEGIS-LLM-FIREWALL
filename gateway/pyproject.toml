@@ -33,14 +33,14 @@ dependencies = [
 # ensemble / real judge / FAISS embeddings / Presidio PII instead of heuristics.
 # safetensors-only loading is enforced at load time (S3).
 ml = [
-  "transformers==5.10.1",
+  "transformers==5.25.0",
   "torch==2.13.0",
-  "sentence-transformers==3.0.1",
+  "sentence-transformers==5.6.0",
   "faiss-cpu==1.8.0",
   "presidio-analyzer==2.2.354",
 ]
 bench = [
-  "datasets==2.20.0",
+  "datasets==5.0.1",
   "scikit-learn==1.5.0",
   "matplotlib==3.9.0",
   "pandas==2.2.2",
